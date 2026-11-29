@@ -20,7 +20,6 @@ theorem dnum (n : ℕ) [n.AtLeastTwo] : derivative ℚ (OfNat.ofNat n : ℚ⟦X�
   rw [← Nat.cast_ofNat (R := ℚ⟦X⟧)]
   exact Derivation.map_natCast _ n
 
-set_option maxHeartbeats 4000000 in
 theorem key (S G : ℚ⟦X⟧) (hS : S ^ 2 = 1 - 4 * X)
     (hG : G * (2 - 8 * X + (0) * S) = 1 - 2 * X + (1) * S) :
     (4 - 32 * X + 64 * X ^ 2) * derivative ℚ G + (-8 + 32 * X) * G = 8 * X := by
@@ -49,7 +48,6 @@ theorem key (S G : ℚ⟦X⟧) (hS : S ^ 2 = 1 - 4 * X)
   linear_combination (1) ^ 2 * S * hdS - 2 * (1) ^ 2 * derivative ℚ S * hS -
       (2 * (0) * (1 - 4 * X) + (1) * (-4)) * hk + 2 * (1) * (1 - 4 * X) * hdk
 
-set_option maxHeartbeats 4000000 in
 theorem keyC (S G : ℚ⟦X⟧) (hS : S ^ 2 = 1 - 4 * X)
     (hG : G * (2 - 8 * X + (0) * S) = 1 - 2 * X + (1) * S) :
     derivative ℚ G * C 4 + derivative ℚ G * X * C (-32) +
@@ -60,7 +58,6 @@ theorem keyC (S G : ℚ⟦X⟧) (hS : S ^ 2 = 1 - 4 * X)
   simp only [map_ofNat, map_neg]
   linear_combination h
 
-set_option maxHeartbeats 4000000 in
 theorem rel (S G : ℚ⟦X⟧) (hS : S ^ 2 = 1 - 4 * X)
     (hG : G * (2 - 8 * X + (0) * S) = 1 - 2 * X + (1) * S) (m : ℕ) :
     4 * ((m : ℚ) + 3) * coeff (m + 1 + 1 + 1) G + (-32) * ((m : ℚ) + 2) * coeff (m + 1 + 1) G +
@@ -74,7 +71,6 @@ theorem rel (S G : ℚ⟦X⟧) (hS : S ^ 2 = 1 - 4 * X)
 
 end A114121Aux
 
-set_option maxHeartbeats 4000000 in
 theorem OMA.solution : type_of% @OMA.S_oeis_a114121.main := by
   intro S G hS _ hG n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 + 1 + 1 := ⟨n - 3, by omega⟩
