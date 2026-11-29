@@ -50,8 +50,7 @@ theorem solution_main :
   refine ⟨?_, ?_⟩
   · intro n hn
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 5 := ⟨n - 5, by omega⟩
-    rw [show m + 5 - 1 = m + 4 by omega, show m + 5 - 2 = m + 3 by omega,
-      show m + 5 - 3 = m + 2 by omega, show m + 5 - 4 = m + 1 by omega]
+    simp only [Nat.reduceSubDiff]
     exact a_rec m
   · ext k
     have hd : denominator * generating =
@@ -68,8 +67,7 @@ theorem solution_main :
     | 3 => simp [a0, a1, a2, a3]
     | 4 => simp [a0, a1, a2, a3, a4]
     | m + 5 =>
-      simp only [show m + 5 - 4 = m + 1 by omega, show m + 5 - 3 = m + 2 by omega,
-        show m + 5 - 2 = m + 3 by omega, show m + 5 - 1 = m + 4 by omega]
+      simp only [Nat.reduceSubDiff]
       rw [a_rec m]
       simp
       ring
